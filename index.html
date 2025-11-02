@@ -829,12 +829,11 @@
         let cliqueGraph = null; // Graph instance holder
         
         // --- Initialize Graph Instance ---
-        document.addEventListener('DOMContentLoaded', () => {
-            cliqueGraph = createInteractiveCliqueGraph('clique-graph-container', 'clique-graph');
-            updateButtonState(0); 
-            // Set initial state for 3-CNF panel text (since initFlow isn't called yet)
-             document.getElementById('sat-output').textContent = formulaInput.value;
-        });
+        // NOTE: script is at the end of body, so DOM is already available. Initialize immediately.
+        cliqueGraph = createInteractiveCliqueGraph('clique-graph-container', 'clique-graph');
+        updateButtonState(0);
+        // Set initial state for 3-CNF panel text (since initFlow isn't called yet)
+        if (formulaInput) document.getElementById('sat-output').textContent = formulaInput.value;
 
 
         // --- UTILITY FUNCTIONS (Parsing & Reduction) ---
